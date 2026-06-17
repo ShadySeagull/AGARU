@@ -115,7 +115,6 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_rwgxs")
 
 [node name="World" type="Node2D" unique_id=1895810999]
-position = Vector2(232, 232)
 
 [node name="Player" parent="." unique_id=216034701 instance=ExtResource("1_h4px8")]
 floor_snap_length = 10.0
