@@ -1,0 +1,292 @@
+[gd_scene format=3 uid="uid://8dms4yn8v0i0"]
+
+[ext_resource type="Script" uid="uid://dxsmjrdxro5op" path="res://scenes/settings.gd" id="1_5p8wc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r6d6q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6wm04"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4mfi"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_83j8s"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r6d6q"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gjs24"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_es4n0"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5p8wc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gis3k"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6wm04"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+corner_detail = 5
+
+[node name="Settings" type="Control" unique_id=1179483839]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5p8wc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=419129002]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.015686275, 0, 0.043137256, 1)
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=482703356]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_r6d6q")
+theme_override_styles/tab_unselected = SubResource("StyleBoxEmpty_6wm04")
+tab_alignment = 1
+current_tab = 2
+tab_0/title = "Gameplay"
+tab_1/title = "Controls"
+tab_2/title = "Graphics"
+tab_3/title = "Audio"
+
+[node name="Gameplay_Button" type="MenuButton" parent="TabContainer" unique_id=1393075454]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/hover = SubResource("StyleBoxFlat_f4mfi")
+text = "Gameplay"
+switch_on_hover = true
+metadata/_tab_index = 0
+metadata/_tab_name = "Gameplay"
+
+[node name="Controls_Button" type="MenuButton" parent="TabContainer" unique_id=1160511056]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/pressed = SubResource("StyleBoxFlat_83j8s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r6d6q")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gjs24")
+metadata/_tab_index = 1
+metadata/_tab_name = "Controls"
+
+[node name="Graphics_Button" type="MenuButton" parent="TabContainer" unique_id=739724931]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/pressed = SubResource("StyleBoxFlat_es4n0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5p8wc")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gis3k")
+button_pressed = true
+metadata/_tab_index = 2
+metadata/_tab_name = "Graphics"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Graphics_Button" unique_id=1674152927]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -238.5
+offset_right = 238.5
+offset_bottom = 324.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="Resolution" type="HBoxContainer" parent="TabContainer/Graphics_Button/VBoxContainer" unique_id=636337400]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Resolution_Label" type="Label" parent="TabContainer/Graphics_Button/VBoxContainer/Resolution" unique_id=456457330]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Graphics Quality:"
+
+[node name="Resolution_Options" type="OptionButton" parent="TabContainer/Graphics_Button/VBoxContainer/Resolution" unique_id=1049990065]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+selected = 0
+item_count = 3
+popup/item_0/text = "1920x1080"
+popup/item_0/id = 0
+popup/item_1/text = "2560x1440"
+popup/item_1/id = 1
+popup/item_2/text = "1280x720"
+popup/item_2/id = 2
+
+[node name="Fullscreen" type="HBoxContainer" parent="TabContainer/Graphics_Button/VBoxContainer" unique_id=470784982]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Fullscreen_Label" type="Label" parent="TabContainer/Graphics_Button/VBoxContainer/Fullscreen" unique_id=1790618335]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Full Screen:"
+
+[node name="Fullscreen_Button" type="CheckButton" parent="TabContainer/Graphics_Button/VBoxContainer/Fullscreen" unique_id=1577091039]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+button_pressed = true
+
+[node name="Vsync" type="HBoxContainer" parent="TabContainer/Graphics_Button/VBoxContainer" unique_id=22660895]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Vsync_Label" type="Label" parent="TabContainer/Graphics_Button/VBoxContainer/Vsync" unique_id=1346216163]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "V-Sync:"
+
+[node name="Vsync_Button" type="CheckButton" parent="TabContainer/Graphics_Button/VBoxContainer/Vsync" unique_id=1255155708]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+button_pressed = true
+
+[node name="FPS_Cap" type="HBoxContainer" parent="TabContainer/Graphics_Button/VBoxContainer" unique_id=1274654600]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FPS_Label" type="Label" parent="TabContainer/Graphics_Button/VBoxContainer/FPS_Cap" unique_id=749086280]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "FPS Cap:"
+
+[node name="Fps_Options" type="OptionButton" parent="TabContainer/Graphics_Button/VBoxContainer/FPS_Cap" unique_id=1402115476]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+selected = 0
+item_count = 4
+popup/item_0/text = "None"
+popup/item_0/id = 0
+popup/item_1/text = "30"
+popup/item_1/id = 1
+popup/item_2/text = "60"
+popup/item_2/id = 2
+popup/item_3/text = "120"
+popup/item_3/id = 3
+
+[node name="Audio_Button" type="MenuButton" parent="TabContainer" unique_id=1447890999]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/hover = SubResource("StyleBoxFlat_6wm04")
+text_overrun_behavior = 2
+metadata/_tab_index = 3
+metadata/_tab_name = "Audio"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Audio_Button" unique_id=425312812]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -238.5
+offset_right = 238.5
+offset_bottom = 122.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="Master_Volume" type="HBoxContainer" parent="TabContainer/Audio_Button/VBoxContainer" unique_id=71720885]
+layout_mode = 2
+alignment = 1
+
+[node name="Master_Label" type="Label" parent="TabContainer/Audio_Button/VBoxContainer/Master_Volume" unique_id=48079008]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Master Volume: "
+
+[node name="Master_Slider" type="HSlider" parent="TabContainer/Audio_Button/VBoxContainer/Master_Volume" unique_id=397037443]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+
+[node name="Sound" type="HBoxContainer" parent="TabContainer/Audio_Button/VBoxContainer" unique_id=892376225]
+layout_mode = 2
+
+[node name="Sound_Label" type="Label" parent="TabContainer/Audio_Button/VBoxContainer/Sound" unique_id=1488289067]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sound Volume: "
+
+[node name="Sound_Slider" type="HSlider" parent="TabContainer/Audio_Button/VBoxContainer/Sound" unique_id=1222349144]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+
+[node name="Music" type="HBoxContainer" parent="TabContainer/Audio_Button/VBoxContainer" unique_id=1713831039]
+layout_mode = 2
+
+[node name="Music_Label" type="Label" parent="TabContainer/Audio_Button/VBoxContainer/Music" unique_id=270042432]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music Volume: "
+
+[node name="Music_Slider" type="HSlider" parent="TabContainer/Audio_Button/VBoxContainer/Music" unique_id=419541119]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+
+[connection signal="item_selected" from="TabContainer/Graphics_Button/VBoxContainer/Resolution/Resolution_Options" to="." method="_on_resolution_options_item_selected"]
+[connection signal="toggled" from="TabContainer/Graphics_Button/VBoxContainer/Fullscreen/Fullscreen_Button" to="." method="_on_fullscreen_button_toggled"]
+[connection signal="toggled" from="TabContainer/Graphics_Button/VBoxContainer/Vsync/Vsync_Button" to="." method="_on_vsync_button_toggled"]
+[connection signal="item_selected" from="TabContainer/Graphics_Button/VBoxContainer/FPS_Cap/Fps_Options" to="." method="_on_fps_options_item_selected"]
+[connection signal="value_changed" from="TabContainer/Audio_Button/VBoxContainer/Master_Volume/Master_Slider" to="." method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="TabContainer/Audio_Button/VBoxContainer/Sound/Sound_Slider" to="." method="_on_sound_slider_value_changed"]
+[connection signal="value_changed" from="TabContainer/Audio_Button/VBoxContainer/Music/Music_Slider" to="." method="_on_music_slider_value_changed"]
