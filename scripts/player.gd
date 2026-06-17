@@ -72,7 +72,7 @@ func horizontal(direction):
 
 
 func dash(delta, direction):
-	if unlocked_dash and Input.is_action_just_pressed("dash") and not is_dashing and dash_timer <= 0:
+	if unlocked_dash and Input.is_action_just_pressed("dash") and not is_dashing and dash_timer <= 0 and not direction == 0:
 		is_dashing = true 
 		dash_start_position = position.x
 		dash_direction = direction
