@@ -87,7 +87,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_r6d6q")
 theme_override_styles/tab_unselected = SubResource("StyleBoxEmpty_6wm04")
 tab_alignment = 1
-current_tab = 2
+current_tab = 1
 tab_0/title = "Gameplay"
 tab_1/title = "Controls"
 tab_2/title = "Graphics"
@@ -105,7 +105,6 @@ metadata/_tab_index = 0
 metadata/_tab_name = "Gameplay"
 
 [node name="Controls_Button" type="MenuButton" parent="TabContainer" unique_id=1160511056]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -115,7 +114,29 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_gjs24")
 metadata/_tab_index = 1
 metadata/_tab_name = "Controls"
 
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Controls_Button" unique_id=1151531665]
+layout_mode = 1
+offset_left = 198.0
+offset_right = 533.0
+offset_bottom = 348.0
+
+[node name="Forward" type="HBoxContainer" parent="TabContainer/Controls_Button/VBoxContainer" unique_id=744703693]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Forward_Label" type="Label" parent="TabContainer/Controls_Button/VBoxContainer/Forward" unique_id=1329086304]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Graphics Quality:"
+
+[node name="Forward_Rebind" type="Button" parent="TabContainer/Controls_Button/VBoxContainer/Forward" unique_id=237751749]
+layout_mode = 2
+size_flags_vertical = 0
+
 [node name="Graphics_Button" type="MenuButton" parent="TabContainer" unique_id=739724931]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
