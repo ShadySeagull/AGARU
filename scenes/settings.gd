@@ -1,11 +1,17 @@
 extends Control
 
+@onready var keybind_list: VBoxContainer = $TabContainer/Controls_Button/Keybind_List
+const KEYBIND_ROW = preload("res://scenes/keybind_row.tscn")
 
+var rebindable_actions = ["jump", "left_move", "right_move", "slow_walk", "dash"]
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
-	pass
+	print("keybind_list: ", keybind_list)
+	for action in rebindable_actions:
+		var row = KEYBIND_ROW.instantiate()
+		print("row: ", row)
+		keybind_list.add_child(row)
+		row.setup(action)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -57,7 +63,7 @@ func _on_vsync_button_toggled(toggled_on: bool) -> void:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 		Engine.max_fps = 0
 		
-#keybinding settings
 
-		
-		
+#Main Menu 
+func _on_back_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

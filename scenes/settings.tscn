@@ -87,14 +87,13 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_r6d6q")
 theme_override_styles/tab_unselected = SubResource("StyleBoxEmpty_6wm04")
 tab_alignment = 1
-current_tab = 1
+current_tab = 0
 tab_0/title = "Gameplay"
 tab_1/title = "Controls"
 tab_2/title = "Graphics"
 tab_3/title = "Audio"
 
 [node name="Gameplay_Button" type="MenuButton" parent="TabContainer" unique_id=1393075454]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -105,6 +104,7 @@ metadata/_tab_index = 0
 metadata/_tab_name = "Gameplay"
 
 [node name="Controls_Button" type="MenuButton" parent="TabContainer" unique_id=1160511056]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -114,26 +114,12 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_gjs24")
 metadata/_tab_index = 1
 metadata/_tab_name = "Controls"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Controls_Button" unique_id=1151531665]
+[node name="Keybind_List" type="VBoxContainer" parent="TabContainer/Controls_Button" unique_id=1151531665]
 layout_mode = 1
-offset_left = 198.0
-offset_right = 533.0
-offset_bottom = 348.0
-
-[node name="Forward" type="HBoxContainer" parent="TabContainer/Controls_Button/VBoxContainer" unique_id=744703693]
-layout_mode = 2
-size_flags_vertical = 3
-alignment = 1
-
-[node name="Forward_Label" type="Label" parent="TabContainer/Controls_Button/VBoxContainer/Forward" unique_id=1329086304]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-text = "Graphics Quality:"
-
-[node name="Forward_Rebind" type="Button" parent="TabContainer/Controls_Button/VBoxContainer/Forward" unique_id=237751749]
-layout_mode = 2
-size_flags_vertical = 0
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 293.0
+grow_horizontal = 2
 
 [node name="Graphics_Button" type="MenuButton" parent="TabContainer" unique_id=739724931]
 visible = false
@@ -304,6 +290,21 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 value = 100.0
 
+[node name="Back_Button" type="Button" parent="." unique_id=2119175029]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.91200006
+anchor_top = 0.919
+anchor_right = 0.98100007
+anchor_bottom = 0.9710001
+offset_left = 0.37597656
+offset_top = 0.48797607
+offset_right = -0.11206055
+offset_bottom = -0.20806885
+grow_horizontal = 0
+grow_vertical = 0
+text = "Back"
+
 [connection signal="item_selected" from="TabContainer/Graphics_Button/VBoxContainer/Resolution/Resolution_Options" to="." method="_on_resolution_options_item_selected"]
 [connection signal="toggled" from="TabContainer/Graphics_Button/VBoxContainer/Fullscreen/Fullscreen_Button" to="." method="_on_fullscreen_button_toggled"]
 [connection signal="toggled" from="TabContainer/Graphics_Button/VBoxContainer/Vsync/Vsync_Button" to="." method="_on_vsync_button_toggled"]
@@ -311,3 +312,4 @@ value = 100.0
 [connection signal="value_changed" from="TabContainer/Audio_Button/VBoxContainer/Master_Volume/Master_Slider" to="." method="_on_master_slider_value_changed"]
 [connection signal="value_changed" from="TabContainer/Audio_Button/VBoxContainer/Sound/Sound_Slider" to="." method="_on_sound_slider_value_changed"]
 [connection signal="value_changed" from="TabContainer/Audio_Button/VBoxContainer/Music/Music_Slider" to="." method="_on_music_slider_value_changed"]
+[connection signal="pressed" from="Back_Button" to="." method="_on_back_button_pressed"]

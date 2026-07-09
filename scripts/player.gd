@@ -9,7 +9,7 @@ var direction = 1
 @export var reg_speed = 175.0
 @export_range(0, 1) var deceleration = 0.1
 @export_range(0, 1) var acceleration = 0.1
-
+@onready var animated_sprite = $AnimatedSprite2D
 
 # jump vars
 @export var jump_velocity = -400.0
@@ -27,11 +27,13 @@ var is_dashing = false
 var dash_start_position = 0
 var dash_direction = 0
 var dash_timer = 0
+var was_on_floor = true
 
 # main function called every frame
 func _physics_process(delta):
 	# gets direction for horizontal movement and dash
 	direction = Input.get_axis("left_move", "right_move")
+	
 	
 	# Handles jump
 	jump(delta)
@@ -44,10 +46,18 @@ func _physics_process(delta):
 
 	# applies all movement
 	move_and_slide()
+	
+	#landing animation info
+	if is_on_floor() and not was_on_floor:
+		animated_sprite.play("Land")
+	
+	was_on_floor = is_on_floor()
 
+	update_animation(direction)
 
 # handles jumping and jump gravity
 func jump(delta):
+	await get_tree().create_timer(0.2).timeout
 	if not is_on_floor():
 		velocity.y += gravity * delta
 
@@ -89,3 +99,19 @@ func dash(delta, direction):
 	
 	if dash_timer > 0:
 		dash_timer -= delta
+
+func update_animation(direction):
+	if not is_on_floor():
+		if velocity.y < 0:
+			if animated_sprite.animation != "Jump":
+				animated_sprite.play("Jump")
+		else:
+			if animated_sprite.animation != "Fall":
+				animated_sprite.play("Fall")
+	elif direction != 0:
+		animated_sprite.flip_h = direction > 0
+		if animated_sprite.animation != "Run":
+			animated_sprite.play("Run")
+	else:
+		if animated_sprite.animation != "Idle":
+			animated_sprite.play("Idle")
