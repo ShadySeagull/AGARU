@@ -53,11 +53,13 @@ func _physics_process(delta):
 	
 	was_on_floor = is_on_floor()
 
+	#Handles sprite animation
 	update_animation(direction)
 
 # handles jumping and jump gravity
 func jump(delta):
-	await get_tree().create_timer(0.2).timeout
+	if is_dashing == true:
+		return
 	if not is_on_floor():
 		velocity.y += gravity * delta
 
@@ -84,6 +86,7 @@ func horizontal(direction):
 func dash(delta, direction):
 	if unlocked_dash and Input.is_action_just_pressed("dash") and not is_dashing and dash_timer <= 0 and not direction == 0:
 		is_dashing = true 
+		animated_sprite.play("Dash")
 		dash_start_position = position.x
 		dash_direction = direction
 		dash_timer = dash_cooldown
@@ -101,6 +104,8 @@ func dash(delta, direction):
 		dash_timer -= delta
 
 func update_animation(direction):
+	if is_dashing == true:
+		return
 	if not is_on_floor():
 		if velocity.y < 0:
 			if animated_sprite.animation != "Jump":
