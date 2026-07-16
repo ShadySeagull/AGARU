@@ -29,8 +29,14 @@ var dash_direction = 0
 var dash_timer = 0
 var was_on_floor = true
 
+# player state vars
+var is_dead = false
+
 # main function called every frame
 func _physics_process(delta):
+	# does nothing if dead (might not actually need this)
+	if is_dead: pass
+	
 	# gets direction for horizontal movement and dash
 	direction = Input.get_axis("left_move", "right_move")
 	
@@ -120,3 +126,10 @@ func update_animation(direction):
 	else:
 		if animated_sprite.animation != "Idle":
 			animated_sprite.play("Idle")
+
+#func collision():
+	
+
+func death():
+	is_dead = true
+	get_tree().change_scene_to_file("res://scenes/death_screen.tscn")

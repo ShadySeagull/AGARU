@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b6rh21ssgpmv2"]
+
+[ext_resource type="Script" uid="uid://c375qhaprulxp" path="res://scenes/death_screen.gd" id="1_uyutr"]
+
+[node name="death_screen" type="Control" unique_id=2067641078]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uyutr")
+
+[node name="Label" type="Label" parent="." unique_id=698356923]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.9990001
+anchor_bottom = 1.006
+offset_right = 0.15185547
+offset_bottom = 0.11199951
+text = "Omega Dead Skill Issue"
+horizontal_alignment = 1
+vertical_alignment = 1
